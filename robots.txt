@@ -4,3 +4,5 @@ Allow: /
 
 # AI 검색·에이전트 크롤러도 동일하게 허용합니다.
 # 사이트 요약(llms.txt): /llms.txt
+
+Sitemap: https://echaeju.github.io/sitemap.xml

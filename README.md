@@ -24,7 +24,8 @@ jdcom-homepage/
 ├── styles.css          전체 디자인 (색상/타이포 토큰은 파일 맨 위 :root에 모여 있음)
 ├── script.js           품목 데이터(ITEMS), 카드·탭·모달, 메뉴, 스크롤 효과
 ├── llms.txt            AI 에이전트·크롤러용 제이디com 요약 안내
-├── robots.txt          크롤러 허용 설정
+├── robots.txt          크롤러 허용 설정(Sitemap 위치 포함)
+├── sitemap.xml         검색엔진·AI 크롤러용 사이트맵
 ├── README.md           이 문서
 └── assets/
     └── images/         ← 제작 사례 사진 (원본·카드용·썸네일 3종 × 20장) + og-image.jpg (1200×630 대표 이미지)
@@ -152,7 +153,8 @@ jdcom-homepage/
 - **메타 태그** — `title`, `description`, `keywords`, `robots(index, follow)`, `canonical(https://echaeju.github.io/)`, Open Graph(`og:title`·`og:description`·`og:type`·`og:site_name`·`og:url`·`og:image`), Twitter Card 포함.
 - **대표 이미지** — `assets/images/og-image.jpg` (1200×630, 제작 사례 3장 합성).
 - **`llms.txt`** — AI 에이전트용 회사 요약(품목·재질·진행 방식·연락처). 사이트 루트에 올려 주세요.
-- **`robots.txt`** — 전체 크롤링 허용.
+- **`robots.txt`** — 전체 크롤링 허용, 하단에 `Sitemap: https://echaeju.github.io/sitemap.xml` 명시.
+- **`sitemap.xml`** — 메인 페이지(priority 1.0)와 `llms.txt`를 담은 표준 XML 사이트맵.
 - 시맨틱 구조(`header`·`main`·`section`·`article`·`footer`, `h1`→`h2`→`h3` 계층)와 품목별 재질·용도 텍스트 스펙은 모달·카드에 모두 들어 있어, 사진 없이도 내용이 이해됩니다.
 
 **배포 후 확인 (완료)**
