@@ -11,7 +11,7 @@
 - 이메일: echaeju@naver.com
 - 업태: 제조업·서비스업 / 종목: 광고물 제조업·시각 디자인업
 - 납품 범위: 대한민국 전국
-- 웹사이트: 이 페이지 (jdcom-homepage)
+- 웹사이트: https://echaeju.github.io/
 
 ## 제작 품목
 

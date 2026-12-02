@@ -27,7 +27,7 @@ jdcom-homepage/
 ├── robots.txt          크롤러 허용 설정
 ├── README.md           이 문서
 └── assets/
-    └── images/         ← 제작 사례 사진 (원본·카드용·썸네일 3종 × 20장)
+    └── images/         ← 제작 사례 사진 (원본·카드용·썸네일 3종 × 20장) + og-image.jpg (1200×630 대표 이미지)
 ```
 
 ## 3. 제작 사진 (assets/images)
@@ -68,7 +68,7 @@ jdcom-homepage/
 
 ## 4. 사진 편집 모드 (?edit=1) — 이 기기에서만 미리보기 교체
 
-주소 뒤에 `?edit=1`을 붙이면 편집 모드가 켜집니다. (예: `https://도메인/?edit=1`)
+주소 뒤에 `?edit=1`을 붙이면 편집 모드가 켜집니다. (예: `https://echaeju.github.io/?edit=1`)
 일반 방문자 주소에서는 더블클릭해도 아무 일도 일어나지 않습니다.
 
 1. 화면 아래에 편집 모드 배너가 뜹니다.
@@ -134,10 +134,13 @@ jdcom-homepage/
 
 빌드 과정이 없어서 폴더를 그대로 올리면 됩니다.
 
-- **GitHub Pages**: 저장소에 `jdcom-homepage` 폴더를 올리고 Settings → Pages에서 브랜치 지정.
+- **현재 배포**: GitHub Pages — 저장소 `echaeju/echaeju.github.io`, 브랜치 `main`, 경로 `/ (root)`
+  - 라이브 주소: **https://echaeju.github.io/** (편집 모드: https://echaeju.github.io/?edit=1)
+  - 소스 작업 폴더는 `deploy-jdcom/`, 배포는 `main` 브랜치에 커밋·푸시하면 자동 반영됩니다.
+- **GitHub Pages (다른 저장소로 할 때)**: 저장소에 `jdcom-homepage` 폴더를 올리고 Settings → Pages에서 브랜치 지정.
   주소가 `아이디.github.io/저장소명/`이 되므로, 첫 화면을 루트로 쓰려면 폴더 안 파일을 저장소 루트에 두는 편이 간단합니다.
 - **Cloudflare Pages / Netlify**: 빌드 명령 없이, 게시 디렉터리를 이 폴더로 지정.
-- 도메인을 연결하면 `index.html`의 `og:` 정보에 실제 주소를 추가하면 좋습니다.
+- 커스텀 도메인을 연결하면 `index.html`의 `canonical`·`og:url`·`og:image`와 JSON-LD `url`도 그 주소로 함께 바꿔야 합니다.
 
 ## 9. AI 검색·SEO 최적화 (이미 반영됨)
 
@@ -146,14 +149,15 @@ jdcom-homepage/
   - `OfferCatalog`: 포맥스매대 / 철재매대 / 아크릴매대 / 종이매대 / 배너·현수막 / 폼보드·POP 6개 서비스
   - `FAQPage`: 페이지의 FAQ 6문항과 동일한 내용 (Google 리치 결과·AI 인용 대상)
 - **FAQ 섹션** — 문의 섹션 위에 질문-답변 형태로 노출됩니다(최소 주문·소량 제작, 제작 기간, 시안 지원, 재질·공정, 납품 지역, 견적). 본문과 JSON-LD가 같은 내용이라 AI가 그대로 인용하기 좋습니다.
-- **메타 태그** — `title`, `description`, `keywords`, `robots(index, follow)`, Open Graph(`og:title`·`og:description`·`og:type`·`og:site_name`) 포함.
+- **메타 태그** — `title`, `description`, `keywords`, `robots(index, follow)`, `canonical(https://echaeju.github.io/)`, Open Graph(`og:title`·`og:description`·`og:type`·`og:site_name`·`og:url`·`og:image`), Twitter Card 포함.
+- **대표 이미지** — `assets/images/og-image.jpg` (1200×630, 제작 사례 3장 합성).
 - **`llms.txt`** — AI 에이전트용 회사 요약(품목·재질·진행 방식·연락처). 사이트 루트에 올려 주세요.
 - **`robots.txt`** — 전체 크롤링 허용.
 - 시맨틱 구조(`header`·`main`·`section`·`article`·`footer`, `h1`→`h2`→`h3` 계층)와 품목별 재질·용도 텍스트 스펙은 모달·카드에 모두 들어 있어, 사진 없이도 내용이 이해됩니다.
 
-**배포 후 해줄 일 (도메인 정해지면)**
-1. `index.html`의 주석 처리된 `canonical`, `og:url`, `og:image` 주소를 실제 도메인으로 바꾸고 주석을 제거
-2. `og:image`에 쓸 대표 이미지(1200×630 권장)를 준비해 업로드
+**배포 후 확인 (완료)**
+1. `index.html`의 `canonical`, `og:url`, `og:image`를 실제 주소(https://echaeju.github.io/)로 반영하고 주석 제거 — 완료
+2. `og:image` 대표 이미지(1200×630) 업로드 — `assets/images/og-image.jpg` — 완료
 
 ## 10. 구현된 기능
 
