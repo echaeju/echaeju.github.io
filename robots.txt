@@ -1,0 +1,6 @@
+# 제이디com 홈페이지 크롤링 안내
+User-agent: *
+Allow: /
+
+# AI 검색·에이전트 크롤러도 동일하게 허용합니다.
+# 사이트 요약(llms.txt): /llms.txt
